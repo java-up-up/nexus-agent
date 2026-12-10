@@ -1,0 +1,51 @@
+server:
+  port: 7093
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: ai-example-spring-ai-floo-mcp-client
+  ai:
+    openai:
+      base-url: https://api.siliconflow.cn
+      api-key: ${SILICONFLOW_API_KEY}
+      chat:
+        options:
+          model: deepseek-ai/DeepSeek-V3.2
+          extra-body:
+            enable_thinking: false
+          temperature: 0.2
+    mcp:
+      client:
+        enabled: true
+        name: floo-tools-client
+        version: 1.0.0
+        # 同步模式
+        type: SYNC
+        request-timeout: 60s
+
+        # Streamable HTTP方式连接远程Server（Floo托管，无需本地启动）
+        streamable-http:
+          connections:
+            floo:
+              url: https://api.getfloo.com
+              endpoint: /mcp
+              headers:
+                Authorization: Bearer ${FLOO_KEY}
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    servlet:
+      load-on-startup: 1
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+logging:
+  level:
+    org.springframework.ai: DEBUG
